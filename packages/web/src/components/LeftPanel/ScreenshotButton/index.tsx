@@ -7,6 +7,7 @@ import { saveAs } from "file-saver";
 import { useSetAtom } from "jotai";
 import { noop } from "lodash-es";
 import { browserName, browserVersion } from "react-device-detect";
+import { computeScreenshotTransform } from "./layout";
 import { checkCanDirectCreateScreenshot, drawToCanvas } from "./utils";
 
 type Props = {
@@ -53,10 +54,14 @@ const ScreenshotButton = ({ buttonProps }: Props) => {
 		// 获取需要截图的目标元素
 		const screenElement = document.querySelector("#screen") as HTMLDivElement;
 
-		// 如果窗口高度小于设备尺寸，调整元素高度以适应视口
-		const innerHeight = window.innerHeight;
-		if (innerHeight < screenSize.height) {
-			screenElement.style.height = `${innerHeight}px`;
+		// 如果视口尺寸小于设备尺寸，按原宽高比等比缩放，避免仅压缩高度导致截图比例变宽
+		const { transform, transformOrigin } = computeScreenshotTransform(screenSize, {
+			width: window.innerWidth,
+			height: window.innerHeight,
+		});
+		if (transform && transformOrigin) {
+			screenElement.style.transform = transform;
+			screenElement.style.transformOrigin = transformOrigin;
 		}
 
 		// 使用 Region Capture API 将视频流裁剪到目标元素边界
