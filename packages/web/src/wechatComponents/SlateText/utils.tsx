@@ -1,3 +1,4 @@
+import emojiSprite from "@/assets/emoji-sprite.png";
 import type { BaseEditor, Descendant } from "slate";
 import type { ReactEditor } from "slate-react";
 
@@ -22,6 +23,7 @@ export const SLATE_EMPTY_VALUE = SLATE_INITIAL_VALUE;
 import type { CSSProperties } from "react";
 
 const EMOJI_IMAGE_WIDTH = 1221;
+export const EMOJI_BACKGROUND = `url("${emojiSprite}")`;
 
 const EMOJI_IMAGE_SINGLE_ITEM_WIDTH = 89;
 

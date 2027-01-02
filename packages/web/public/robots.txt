@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wechat.caterpi11ar.com/sitemap.xml

@@ -1,3 +1,15 @@
 {
-	"rewrites": [{ "source": "/(.*)", "destination": "/" }]
+	"headers": [
+		{
+			"source": "/:section(conversation|group-conversation|my|service|wallet|discover|contacts|moments|friend|transaction)/:path*",
+			"headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+		}
+	],
+	"rewrites": [
+		{ "source": "/:page(my|service|wallet|discover|contacts|moments)", "destination": "/index.html" },
+		{ "source": "/:page(conversation|group-conversation|friend|transaction|moments)/:id", "destination": "/index.html" },
+		{ "source": "/moments/user/:id", "destination": "/index.html" },
+		{ "source": "/my/profile-edit", "destination": "/index.html" },
+		{ "source": "/wallet/balance", "destination": "/index.html" }
+	]
 }

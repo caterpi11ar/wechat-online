@@ -79,7 +79,7 @@ const MainMenu = () => {
 					</Dropdown.Button>
 				</div>
 
-				<div>
+				<div className="flex flex-wrap items-center gap-3">
 					<Button
 						onClick={() => {
 							setToured(false);
@@ -87,6 +87,7 @@ const MainMenu = () => {
 					>
 						开启使用指引
 					</Button>
+					<a href="#guide" lang="zh-CN">聊天截图教程</a>
 				</div>
 			</div>
 		</>

@@ -1,6 +1,7 @@
 import type { IStateProfile, TStateAllProfiles } from "@/stateV2/profile";
 import CATERPILLAR_AVATAR from "@/assets/caterpillar-avatar.jpg";
 import MEI_AVATAR from "@/assets/mei-avatar.jpg";
+import { demoImages } from "@/demoImages";
 
 export const MYSELF_ID = "0";
 
@@ -10,7 +11,7 @@ export const INIT_MY_PROFILE: IStateProfile = {
 	avatarInfo: CATERPILLAR_AVATAR,
 	wechat: "*",
 	gender: "male",
-	momentsBackgroundInfo: "https://cdn-fakeworld.azureedge.net/fakeworld/pnqqk6.jpg",
+	momentsBackgroundInfo: demoImages.lake,
 	momentsPrivacy: "all",
 	thumbnailInfo: [],
 	momentsBackgroundLike: false,
@@ -31,7 +32,7 @@ export const INIT_FRIENDS: TStateAllProfiles = [
 		gender: "female",
 		privacy: "all",
 		thumbnailInfo: [],
-		momentsBackgroundInfo: "https://cdn-fakeworld.azureedge.net/fakeworld/pnqz5x.jpg",
+		momentsBackgroundInfo: demoImages.sunset,
 		momentsBackgroundLike: false,
 		momentsPrivacy: "all",
 		signature: "Cr",
@@ -41,11 +42,11 @@ export const INIT_FRIENDS: TStateAllProfiles = [
 	{
 		id: "2",
 		nickname: "星之笨比",
-		avatarInfo: "https://cdn-fakeworld.azureedge.net/fakeworld/ppf1ga.jpg",
+		avatarInfo: demoImages.star,
 		wechat: "*",
 		privacy: "all",
 		thumbnailInfo: [],
-		momentsBackgroundInfo: "https://cdn-fakeworld.azureedge.net/fakeworld/pnqz5x.jpg",
+		momentsBackgroundInfo: demoImages.sunset,
 		momentsBackgroundLike: false,
 		momentsPrivacy: "all",
 	},

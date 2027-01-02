@@ -1,15 +1,13 @@
 import { initDBImagesCacheStore } from "@/db";
-import { useUpdate } from "ahooks";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export function useAsyncAssetsCache(run?: boolean) {
-	const update = useUpdate();
+	const [ready, setReady] = useState(false);
 
 	useEffect(() => {
 		if (run) {
-			initDBImagesCacheStore().then(() => {
-				run && update();
-			});
+			initDBImagesCacheStore().then(() => setReady(true));
 		}
 	}, [run]);
+	return ready;
 }

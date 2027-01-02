@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <defs>
+    <linearGradient id="sky" x2="0.3" y2="1">
+      <stop stop-color="#434391"/><stop offset="1" stop-color="#a489d2"/>
+    </linearGradient>
+    <linearGradient id="star" x2=".25" y2="1">
+      <stop stop-color="#fff6aa"/><stop offset="1" stop-color="#ffa551"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H320V320H0Z"/>
+  <path fill="#fff8c4" d="m52 36 5 18 16 5-16 4-5 18-5-18-16-4 16-5zm207 4 4 11 11 3-11 4-4 12-3-12-12-4 12-3zm18 176 4 15 14 4-14 5-4 15-4-15-14-5 14-4zM36 196l3 8 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+  <g transform="rotate(-11 160 160)">
+    <path fill="url(#star)" stroke="#542e51" stroke-width="9" stroke-linejoin="round" d="M140 55Q160 20 180 55L212 111 271 124Q306 132 281 160L237 208 242 267Q244 299 212 284L160 258 108 284Q76 299 78 267L83 208 39 160Q14 132 49 124L108 111Z"/>
+    <path fill="none" stroke="#fffacd" stroke-width="9" stroke-linecap="round" d="m132 101 20-36q8-13 15-2"/>
+    <g fill="#4f3050"><ellipse cx="122" cy="165" rx="9" ry="15"/><ellipse cx="198" cy="165" rx="9" ry="15"/></g>
+    <path fill="none" stroke="#4f3050" stroke-width="8" stroke-linecap="round" d="M144 185q16 23 32 0"/>
+    <path stroke="#fc8278" stroke-width="14" stroke-linecap="round" d="M98 189h14m96 0h14"/>
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 import { recentUsedEmojiAtom } from "@/stateV2/conversation";
-import { EMOJI_ARRAY } from "@/wechatComponents/SlateText/utils";
+import { EMOJI_ARRAY, EMOJI_BACKGROUND } from "@/wechatComponents/SlateText/utils";
 import { useAtomValue } from "jotai";
 import { type MouseEvent, useMemo } from "react";
 import { twJoin } from "tailwind-merge";
@@ -26,8 +26,7 @@ const EmojiList = ({ onEmojiClick, className }: Props) => {
 								data-key={`${y}-${x}`}
 								className="h-6 w-6 origin-center cursor-pointer bg-no-repeat"
 								style={{
-									backgroundImage:
-										"url(https://cdn-fakeworld.azureedge.net/fakeworld/emoji-sprite.png)",
+									backgroundImage: EMOJI_BACKGROUND,
 									...EMOJI_ARRAY[y][x]!.panel,
 								}}
 							/>
@@ -59,9 +58,7 @@ const EmojiList = ({ onEmojiClick, className }: Props) => {
 											style && "cursor-pointer",
 										)}
 										style={{
-											backgroundImage: style
-												? "url(https://cdn-fakeworld.azureedge.net/fakeworld/emoji-sprite.png)"
-												: undefined,
+											backgroundImage: style ? EMOJI_BACKGROUND : undefined,
 											...style?.panel,
 										}}
 									/>

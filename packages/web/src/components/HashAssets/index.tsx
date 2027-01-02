@@ -1,12 +1,14 @@
 import { IMAGES_CACHE } from "@/db";
+import { resolveDemoImage } from "@/demoImages";
 import { isMD5 } from "@/utils";
 import { Image, type ImageProps } from "antd";
 import { omit } from "lodash-es";
-import { type AllHTMLAttributes, type ComponentType, memo } from "react";
+import { type AllHTMLAttributes, type ComponentType, memo, useState } from "react";
 import { useAsyncAssetsCache } from "../useAssetsCache";
 
 const whiteImageUrl =
 	"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+const unavailableImage = "/demo/unavailable.svg";
 
 interface Props<P = AnyObject> extends AllHTMLAttributes<HTMLElement> {
 	useAntdImageComponent?: boolean;
@@ -21,14 +23,23 @@ const AntdImage = (props: ImageProps) => {
 };
 
 const HashAssets = (props: Props) => {
-	const { src, useAntdImageComponent, component: Component = "img", ...rest } = props;
-	useAsyncAssetsCache(isMD5(src));
+	const { src, useAntdImageComponent, component: Component = "img", onError, ...rest } = props;
+	const cached = isMD5(src);
+	const ready = useAsyncAssetsCache(cached);
+	const [failedSrc, setFailedSrc] = useState<string>();
 
-	const usedSrc = isMD5(src) ? IMAGES_CACHE.get(src!) || whiteImageUrl : src || whiteImageUrl;
+	const resolved = cached
+		? IMAGES_CACHE.get(src!) ?? (ready ? unavailableImage : whiteImageUrl)
+		: resolveDemoImage(src || whiteImageUrl);
+	const usedSrc = resolved === failedSrc ? unavailableImage : resolved;
 	if (useAntdImageComponent && Component === "img") {
-		return <AntdImage {...(rest as ImageProps)} src={usedSrc} />;
+		return <AntdImage {...(rest as ImageProps)} src={usedSrc} fallback={unavailableImage} onError={onError} />;
 	}
-	return <Component {...rest} src={usedSrc} />;
+	const handleError: typeof onError = (event) => {
+		if (usedSrc !== unavailableImage) setFailedSrc(usedSrc);
+		onError?.(event);
+	};
+	return <Component {...rest} src={usedSrc} onError={handleError} />;
 };
 
 const MemoHashAssets = memo(HashAssets);

@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Reserve the editor viewport while its modules and translations load. */
+@media (scripting: enabled) {
+  #root {
+    min-height: 100vh;
+  }
+}
+
 img {
   @apply select-none;
   -webkit-user-drag: none;

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="sky" x2=".3" y2="1"><stop stop-color="#28205c"/><stop offset="1" stop-color="#8961be"/></linearGradient>
+    <linearGradient id="planet" x2=".6" y2="1"><stop stop-color="#fff3a1"/><stop offset=".5" stop-color="#ff9a89"/><stop offset="1" stop-color="#d8579c"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v600H0z"/>
+  <g fill="#fff4b4">
+    <path d="m83 122 9 29 30 9-30 8-9 30-8-30-30-8 30-9zm405 267 6 37 35 7-35 6-6 37-7-37-35-6 35-7z"/>
+    <circle cx="177" cy="90" r="6"/><circle cx="105" cy="526" r="9"/><circle cx="483" cy="99" r="21" fill="#94e1fc"/>
+    <circle cx="536" cy="294" r="4"/><circle cx="386" cy="536" r="4"/>
+  </g>
+  <g transform="rotate(-24 300 300)">
+    <circle cx="300" cy="300" r="170" fill="url(#planet)"/>
+    <path fill="#fff3ab" opacity=".52" d="M157 209q144 30 287 0l12 24q-156 32-312 0zm65 243q88-31 160-5-64 41-160 5"/>
+    <path fill="none" stroke="#f6c6e5" stroke-width="26" d="M135 246C-270 345 870 345 465 246"/>
+    <path fill="none" stroke="#ffefc5" stroke-width="7" d="M128 231C-341 389 941 389 472 231"/>
+  </g>
+</svg>
